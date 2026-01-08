@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # 后端服务
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    image: cloudclip-backend:latest
+    container_name: cloudclip-backend
+    ports:
+      - "8001:8001"
+    volumes:
+      # 持久化数据目录
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    networks:
+      - cloudclip-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8001/room"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx 前端 + 反向代理
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend
+    image: cloudclip-frontend:latest
+    container_name: cloudclip-frontend
+    ports:
+      - "8000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - cloudclip-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  cloudclip-network:
+    driver: bridge

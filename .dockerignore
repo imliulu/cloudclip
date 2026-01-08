@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 构建产物
+main
+cloudclip-web/dist/
+cloudclip-web/node_modules/
+
+# 数据文件
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/files/
+
+# 日志
+*.log
+
+# 临时文件
+tmp/
+temp/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# Markdown 文档
+*.md
+CLAUDE.md
+
+# 上传目录
+upload/
+
+# 测试文件
+*_test.go
